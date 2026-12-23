@@ -1,0 +1,238 @@
+@font-face { font-family: "Big Shoulders"; src: url("../assets/fonts/big-shoulders.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../assets/fonts/barlow-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../assets/fonts/barlow-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --orange: #f68526;
+  --black: #000;
+  --white: #fff;
+  --rock: #2b2825;
+
+  --display: "Big Shoulders", "Arial Narrow", sans-serif;
+  --header: 56px;
+  --stage: calc(100svh - var(--header));
+  --gutter: clamp(1.25rem, 4vw, 5rem);
+  --title: clamp(3.25rem, min(9vw, 18svh), 9rem);
+  --road: linear-gradient(90deg, currentColor 60%, transparent 0) 0 0 / 7.5rem 100% round;
+}
+
+/* ---------- Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header); }
+body { margin: 0; background: var(--black); color: var(--black); font: 500 clamp(1.0625rem, .85rem + .3vw, 1.375rem)/1.45 "Barlow", sans-serif; }
+h1, h2, h3, p, ol, ul, fieldset, legend { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); font-weight: 900; line-height: .85; letter-spacing: -.01em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; z-index: 9; top: -4rem; left: 1rem; padding: .5rem 1rem; background: var(--orange); }
+.skip-link:focus { top: .5rem; }
+
+/* ---------- Cabecera ---------- */
+
+.site-header {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  height: var(--header);
+  padding-inline: var(--gutter);
+  background: var(--black);
+  color: var(--white);
+}
+.site-name { font: 800 1.5rem/1 var(--display); text-decoration: none; white-space: nowrap; }
+.site-nav { display: flex; gap: clamp(.9rem, 2.2vw, 2rem); overflow-x: auto; scrollbar-width: none; }
+.site-nav a { padding-block: .5rem; text-decoration: none; white-space: nowrap; }
+.site-nav a:hover, .site-nav a[aria-current] { color: var(--orange); }
+
+/* ---------- Portada ---------- */
+
+.hero { height: calc(var(--stage) * 1.7); }
+.hero-stage { position: sticky; top: var(--header); height: var(--stage); overflow: clip; background: var(--black); color: var(--white); }
+.hero img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 35%; transform-origin: 38% 60%; }
+.hero-stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(200deg, rgb(0 0 0 / .55), transparent 60%); }
+.hero h1 { position: absolute; z-index: 1; top: clamp(1.25rem, 5svh, 3rem); right: var(--gutter); font-size: clamp(3.75rem, min(11vw, 25svh), 13rem); text-align: right; }
+.hero h1 span { display: block; }
+.hero h1 span + span { color: var(--orange); }
+.hero p { position: absolute; z-index: 1; right: var(--gutter); bottom: 1.5rem; }
+
+/* ---------- Historia ---------- */
+
+.history { position: relative; min-height: var(--stage); display: grid; align-items: center; padding: 1.5rem var(--gutter); background: var(--black); color: var(--white); }
+.history ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 4rem); }
+.history li { display: grid; grid-template-rows: auto auto 1fr; gap: clamp(.75rem, 2.5svh, 1.5rem); }
+.history h3 { color: var(--orange); font-size: clamp(5rem, min(13vw, 23svh), 13rem); }
+.history img, .v-twin { width: 100%; height: clamp(9rem, 30svh, 22rem); object-fit: cover; object-position: 50% 75%; }
+.history p { position: relative; padding-top: 1.1rem; }
+/* La línea de la carretera une las tres fechas */
+.history p::before { content: ""; position: absolute; top: 0; left: 0; width: calc(100% + clamp(1.5rem, 4vw, 4rem)); height: 5px; background: var(--road); color: var(--orange); }
+.v-twin { background: var(--orange); }
+.v-twin .cylinder { stroke: var(--black); stroke-width: 40; }
+.v-twin text { fill: var(--black); font: 900 30px var(--display); }
+
+/* ---------- Rutas ---------- */
+
+.route { background: var(--white); }
+.route-stage { position: relative; display: flex; flex-direction: column; background: var(--white); }
+.route-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: clamp(1rem, 3.5svh, 2.5rem) var(--gutter) 0; }
+.route-head h2, .route-counter { flex: none; font: 900 var(--title)/.85 var(--display); }
+/* Ancho fijo: al crecer la cifra no se mueve el texto de al lado */
+.route-counter { min-width: 2.85em; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.route-intro { max-width: 34rem; padding: .75rem var(--gutter) 0; box-sizing: content-box; }
+.route-map { padding-inline: var(--gutter); }
+.route-map { height: 15rem; }
+.route-map svg { width: 100%; height: 100%; overflow: visible; }
+
+.map-base { fill: none; stroke: var(--black); stroke-width: 5; stroke-dasharray: 1 12; stroke-linecap: round; stroke-linejoin: round; }
+.map-done { fill: none; stroke: var(--orange); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.map-rock { fill: var(--rock); }
+.map-stop { fill: var(--white); stroke: var(--black); stroke-width: 4; transition: fill .2s, stroke .2s; }
+.map-stop.is-reached { fill: var(--orange); stroke: var(--orange); }
+.map-label { fill: var(--black); font: 700 15px "Barlow", sans-serif; }
+.map-label.is-inside { fill: var(--white); }
+
+.road { position: relative; padding: 1.5rem var(--gutter); background: var(--orange); }
+.route-head:has(.stops) { flex-wrap: wrap; }
+.stops { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.5rem 2rem; }
+.stops h3 { margin-bottom: .35rem; font-size: 2rem; }
+.route-bike { width: min(22rem, 70vw); height: auto; }
+
+/* Fijada: js/route.js la activa y mueve la moto con el scroll */
+.route.is-pinned { height: calc(var(--stage) + var(--stop-count) * 42svh); }
+.is-pinned .route-stage { position: sticky; top: var(--header); height: var(--stage); overflow: clip; }
+/* El hueco crece con el título para librar el trazo bajo de la "p" de Alpes */
+.is-pinned .route-intro { max-width: 30rem; padding-top: max(1rem, calc(var(--title) * .2)); font-size: .95em; }
+.is-pinned .route-map { flex: 1; min-height: 0; height: auto; }
+.is-pinned .route-head { flex-wrap: nowrap; align-items: flex-start; }
+.is-pinned .road { flex: none; height: clamp(8.5rem, 27svh, 15rem); padding-block: 0; }
+.is-pinned .road::before { content: ""; position: absolute; top: 1.1rem; left: -7.5rem; right: -7.5rem; height: 5px; background: var(--road); background-repeat: repeat-x; color: var(--white); transform: translateX(calc(var(--roll, 0) * -1px)); }
+.is-pinned .route-bike { position: absolute; bottom: clamp(.75rem, 4svh, 2.5rem); left: 0; width: clamp(13rem, min(28vw, 52svh), 34rem); transform: translateX(calc(var(--bike-x, 0) * 1px)); will-change: transform; }
+.is-pinned .stops { position: relative; display: block; flex: 0 1 22rem; width: auto; min-width: 0; }
+.is-pinned .stops li:not(.is-current) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.is-pinned .stops p { font-weight: 700; line-height: 1.3; }
+
+/* ---------- Garaje ---------- */
+
+.garage { background: var(--orange); }
+.bikes { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem; padding: 2rem var(--gutter); }
+.bikes h3 { font-size: 2.5rem; }
+.bikes img { width: 100%; height: auto; }
+
+.garage.is-stage { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: var(--stage); overflow: clip; touch-action: pan-y; transition: background-color .5s; }
+.garage.is-stage[data-tone="white"] { background: var(--white); }
+.is-stage .bikes { position: relative; display: block; padding: 0; }
+.is-stage .bikes::after { content: ""; position: absolute; inset: auto 0 0; height: 19%; background: transparent; transition: background-color .5s; }
+.is-stage[data-tone="white"] .bikes::after { background: var(--orange); }
+.is-stage .bikes li { position: absolute; z-index: 1; inset: 0; visibility: hidden; }
+.is-stage .bikes li:is(.is-current, .is-leaving) { visibility: visible; }
+.is-stage .bikes h3 { position: absolute; top: clamp(1rem, 4svh, 3rem); left: 0; right: 0; font-size: min(calc((100vw - 2 * var(--gutter)) / var(--letters) * 2.2), 36svh); text-align: center; white-space: nowrap; }
+.is-stage .bikes img { position: absolute; bottom: 5%; left: 50%; width: auto; height: min(66%, 44vw); translate: -50% 0; }
+.is-stage .bikes p { position: absolute; left: var(--gutter); bottom: 1.25rem; width: min(16rem, 20vw); font-weight: 700; line-height: 1.3; }
+
+.garage-nav { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(.3rem, 1vw, .9rem); padding: .6rem var(--gutter); background: var(--black); color: var(--white); }
+.garage-nav button { height: clamp(3rem, 10svh, 5rem); padding: .3rem; border: 0; background: var(--white); cursor: pointer; }
+.garage-nav button:hover, .garage-nav button[aria-pressed="true"] { background: var(--orange); }
+.garage-nav img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ---------- Elige tu moto ---------- */
+
+.picker { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: var(--stage); background: var(--black); color: var(--white); }
+.picker form { display: grid; align-content: center; padding: 1.5rem var(--gutter); }
+.picker fieldset { min-width: 0; border: 0; }
+.picker h2 { margin-bottom: clamp(1rem, 4svh, 2.5rem); font-size: clamp(3rem, min(6.4vw, 16svh), 8rem); white-space: nowrap; }
+.picker-options { display: grid; gap: clamp(.4rem, 1.4svh, .9rem); max-width: 34rem; }
+.picker label { position: relative; }
+.picker input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.picker span { display: block; padding: clamp(.4rem, 1.5svh, .9rem) 1.1rem; border: 3px solid var(--white); font: 800 clamp(1.4rem, min(2.8vw, 5svh), 2.5rem)/1.1 var(--display); }
+.picker label:hover span { border-color: var(--orange); }
+.picker input:checked + span { border-color: var(--orange); background: var(--orange); color: var(--black); }
+.picker input:focus-visible + span { outline: 3px solid var(--white); outline-offset: 3px; }
+.picker-result { position: relative; display: grid; align-content: space-between; gap: 1rem; padding: clamp(1.25rem, 5svh, 3rem) var(--gutter); overflow: clip; background: var(--orange); color: var(--black); }
+.picker-result[data-tone="white"] { background: var(--white); }
+.picker-result h3 { line-height: .95; font-size: clamp(3rem, min(6vw, 13svh), 7rem); }
+.picker-result p { margin-top: .75rem; max-width: 24rem; font-weight: 700; }
+.picker-result img { justify-self: center; width: auto; max-height: 40svh; }
+
+/* ---------- Pie ---------- */
+
+.site-footer { display: grid; gap: .4rem; padding: 2rem var(--gutter); background: var(--black); color: var(--white); border-top: 5px solid var(--orange); }
+.site-footer p { max-width: 50rem; }
+
+/* ---------- Movimiento ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 span { animation: ride-in .9s cubic-bezier(.15, .85, .25, 1) backwards; }
+  .hero h1 span + span { animation-delay: .12s; }
+  .is-stage .is-current img { animation: arrive .7s cubic-bezier(.15, .8, .2, 1); }
+  .is-stage .is-current h3 { animation: rise .5s cubic-bezier(.2, .8, .2, 1); }
+  .is-stage .is-leaving img { animation: leave .45s cubic-bezier(.6, 0, .9, .4) forwards; }
+  .is-stage .is-leaving :is(h3, p) { visibility: hidden; }
+  .picker-result img { animation: arrive .6s cubic-bezier(.15, .8, .2, 1); }
+
+  @supports (animation-timeline: scroll()) {
+    .hero img { animation: approach linear both; animation-timeline: scroll(); animation-range: 0 100svh; }
+    .hero h1 { animation: split linear both; animation-timeline: scroll(); animation-range: 0 90svh; }
+    .hero h1 span { translate: calc(var(--split) * -1) 0; }
+    .hero h1 span + span { translate: var(--split) 0; }
+    .history h3 { animation: thicken linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .history img, .v-twin { animation: uncover linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero { height: auto; }
+  .garage.is-stage, .is-stage .bikes::after { transition: none; }
+}
+
+@property --split { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@keyframes split { to { --split: 70vw; } }
+@keyframes approach { to { transform: scale(1.3); } }
+@keyframes ride-in { from { transform: translateX(70vw); } }
+@keyframes arrive { from { transform: translateX(-110vw); } }
+@keyframes leave { to { transform: translateX(110vw); } }
+@keyframes rise { from { transform: translateY(40%); opacity: 0; } }
+@keyframes thicken { from { font-weight: 100; } to { font-weight: 900; } }
+@keyframes uncover { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+/* ---------- Móvil ---------- */
+
+@media (max-width: 52rem) {
+  :root { --header: 88px; --title: clamp(2.75rem, 14vw, 6rem); }
+  .site-header { flex-direction: column; justify-content: center; align-items: stretch; gap: .15rem; }
+  .site-nav { gap: 1rem; font-size: .9375rem; }
+
+  .hero img { object-position: 33% 40%; }
+  .hero h1 { font-size: clamp(3.5rem, 19vw, 9rem); }
+
+  .history ol { grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-block: 1.5rem; }
+  .history h3 { font-size: 7rem; }
+  .history img, .v-twin { height: 13rem; }
+  .history p::before { width: 100%; }
+
+  /* El nombre de la parada ya sale en el texto: en el mapa no caben todos */
+  .map-label { display: none; }
+  .is-pinned .route-head { flex-wrap: wrap; }
+  .route-counter { text-align: left; }
+  .is-pinned .stops { order: 3; flex: 0 0 100%; min-height: 6.5rem; margin-top: .5rem; }
+  .is-pinned .route-intro { display: none; }
+  .is-pinned .route-map { max-height: 15rem; margin-top: auto; }
+  .is-pinned .road { height: 11rem; }
+  .is-pinned .route-bike { width: min(66vw, 20rem); }
+
+  .is-stage .bikes h3 { top: 2.5rem; }
+  .is-stage .bikes img { bottom: 24%; width: 92vw; height: auto; }
+  .is-stage .bikes p { left: var(--gutter); right: var(--gutter); width: auto; bottom: 1.25rem; }
+  .is-stage .bikes::after { height: 27%; }
+  .garage-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+  .picker { grid-template-columns: minmax(0, 1fr); }
+  .picker-result { min-height: 26rem; }
+}

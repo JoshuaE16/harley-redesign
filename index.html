@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dos rutas, diez motos | Web de un fan de Harley-Davidson</title>
+  <meta name="description" content="Web no oficial de un fan de Harley-Davidson: su historia, la Ruta 66 y los Alpes parada a parada, y un garaje con diez motos.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <a class="site-name" href="#">Dos rutas, diez motos</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#historia">Historia</a>
+      <a href="#ruta-66">Ruta 66</a>
+      <a href="#alpes">Alpes</a>
+      <a href="#garaje">Garaje</a>
+      <a href="#elige">Elige tu moto</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero">
+      <div class="hero-stage">
+        <img src="assets/portada.webp" width="1280" height="780" alt="Motorista de espaldas en una carretera, en tono sepia" fetchpriority="high">
+        <h1><span>Live to Ride</span> <span>Ride to Live</span></h1>
+        <p>Web de un fan de Harley-Davidson, no oficial</p>
+      </div>
+    </section>
+
+    <section class="history" id="historia" aria-labelledby="historia-titulo">
+      <h2 class="visually-hidden" id="historia-titulo">Historia</h2>
+      <ol>
+        <li>
+          <h3>1903</h3>
+          <img src="assets/fundadores.webp" width="600" height="400" loading="lazy" alt="Los cuatro fundadores de Harley-Davidson ante la puerta del taller">
+          <p>William S. Harley y Arthur Davidson prueban su primer motor, de 116 cc, en una bicicleta. En las cuestas de Milwaukee hay que ayudarlo a pedales.</p>
+        </li>
+        <li>
+          <h3>1905</h3>
+          <img src="assets/primer-motor.webp" width="356" height="285" loading="lazy" alt="Detalle de uno de los primeros motores de un cilindro">
+          <p>Empiezan de cero con un motor de 405 cc y un cuadro nuevo. Las primeras motos salen de un cobertizo en el patio de los Davidson.</p>
+        </li>
+        <li>
+          <h3>1909</h3>
+          <svg class="v-twin" viewBox="0 0 300 200" role="img" aria-label="Esquema de un motor en V con los cilindros a 45 grados">
+            <g transform="translate(150 168)"><path class="cylinder" d="M0 0V-140" transform="rotate(-22.5)"/><path class="cylinder" d="M0 0V-140" transform="rotate(22.5)"/><circle r="26"/><text y="-124" text-anchor="middle">45°</text></g>
+          </svg>
+          <p>Llega el primer V-Twin, dos cilindros en uve a 45 grados. Sale mal y lo retiran. La versión corregida, de 1911, es la que marca a la casa.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="route" id="ruta-66" aria-labelledby="ruta-66-titulo">
+      <div class="route-stage">
+        <header class="route-head">
+          <h2 id="ruta-66-titulo">Ruta 66</h2>
+          <ol class="stops">
+            <li data-x="40" data-y="224" data-value="0" data-label="start">
+              <h3>Santa Mónica</h3>
+              <p>Sales con el Pacífico a la espalda, donde la mayoría de la gente llega.</p>
+            </li>
+            <li data-x="156" data-y="203" data-value="505" data-label="above">
+              <h3>Needles</h3>
+              <p>Última parada de California. Detrás queda el desierto; delante, Arizona.</p>
+            </li>
+            <li data-x="244" data-y="195" data-value="840">
+              <h3>Flagstaff</h3>
+              <p>La ruta sube hasta los pinos. De noche refresca, incluso en verano.</p>
+            </li>
+            <li data-x="393" data-y="198" data-value="1460" data-label="above">
+              <h3>Albuquerque</h3>
+              <p>Nuevo México entre luces de neón, moteles antiguos y adobe.</p>
+            </li>
+            <li data-x="512" data-y="193" data-value="1970">
+              <h3>Adrian</h3>
+              <p>Un pueblo de Texas con un cartel que marca la mitad justa del camino.</p>
+            </li>
+            <li data-x="665" data-y="188" data-value="2550" data-label="above">
+              <h3>Oklahoma City</h3>
+              <p>Aquí se conservan muchos kilómetros del trazado original.</p>
+            </li>
+            <li data-x="883" data-y="108" data-value="3460" data-via="711,171,2720 791,144,3080" data-label="start">
+              <h3>San Luis</h3>
+              <p>Cruzas el Misisipi, que la ruta pasaba por el puente Chain of Rocks.</p>
+            </li>
+            <li data-x="960" data-y="26" data-value="3940" data-label="left">
+              <h3>Chicago</h3>
+              <p>Un cartel en Adams Street marca el principio. Para ti, el final.</p>
+            </li>
+          </ol>
+          <p class="route-counter" aria-hidden="true" hidden><span></span> km</p>
+        </header>
+        <p class="route-intro">En una Road Glide, de Santa Mónica a Chicago por ocho estados. Distancias aproximadas sobre el trazado de 1926.</p>
+        <div class="route-map" aria-hidden="true"></div>
+        <div class="road">
+          <img class="route-bike" src="assets/motos/road-glide.webp" width="742" height="430" alt="Road Glide" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="route route-alps" id="alpes" aria-labelledby="alpes-titulo">
+      <div class="route-stage">
+        <header class="route-head">
+          <h2 id="alpes-titulo">Los Alpes</h2>
+          <ol class="stops">
+            <li data-x="30" data-y="192" data-value="574" data-label="start">
+              <h3>Innsbruck</h3>
+              <p>Desayuno en el Tirol y las primeras curvas por el valle del Ötztal.</p>
+            </li>
+            <li data-x="170" data-y="51" data-value="2474" data-label="above">
+              <h3>Timmelsjoch</h3>
+              <p>El primer puerto serio. Arriba cambias Austria por Italia.</p>
+            </li>
+            <li data-x="270" data-y="211" data-value="325" data-label="inside">
+              <h3>Merano</h3>
+              <p>Bajada larga hasta los viñedos. Toca descansar los frenos.</p>
+            </li>
+            <li data-x="420" data-y="30" data-value="2757" data-label="right">
+              <h3>Paso Stelvio</h3>
+              <p>48 curvas cerradas en la subida noreste. El techo de la ruta.</p>
+            </li>
+            <li data-x="660" data-y="54" data-value="2429" data-via="500,144,1225 585,128,1437" data-label="above">
+              <h3>Furka</h3>
+              <p>Asfalto suizo entre laderas peladas, muy por encima del último árbol.</p>
+            </li>
+            <li data-x="820" data-y="158" data-value="1035" data-via="750,200,471" data-label="above">
+              <h3>Chamonix</h3>
+              <p>A los pies del Mont Blanc. Aquí se para, se mira y se hace la foto.</p>
+            </li>
+            <li data-x="970" data-y="217" data-value="239" data-via="900,192,583" data-label="end">
+              <h3>Turín</h3>
+              <p>El valle se abre y los Alpes se quedan en el retrovisor.</p>
+            </li>
+          </ol>
+          <p class="route-counter" aria-hidden="true" hidden><span></span> m</p>
+        </header>
+        <p class="route-intro">En una Pan America 1250, de Innsbruck a Turín por algunos de los puertos más altos de Europa.</p>
+        <div class="route-map" aria-hidden="true"></div>
+        <div class="road">
+          <img class="route-bike" src="assets/motos/pan-america-1250.webp" width="684" height="472" alt="Pan America 1250" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="garage" id="garaje" aria-labelledby="garaje-titulo">
+      <h2 class="visually-hidden" id="garaje-titulo">Garaje</h2>
+      <ul class="bikes">
+          <li data-bike="heritage-classic" data-tone="orange">
+            <h3>Heritage Classic</h3>
+            <img src="assets/motos/heritage-classic.webp" width="787" height="475" alt="" loading="lazy">
+            <p>Alforjas, parabrisas y aire de los cincuenta. Para ir lejos y sin prisa.</p>
+          </li>
+          <li data-bike="sportster-s" data-tone="orange">
+            <h3>Sportster S</h3>
+            <img src="assets/motos/sportster-s.webp" width="691" height="371" alt="" loading="lazy">
+            <p>Baja, corta y con el escape a la vista. Pide curvas.</p>
+          </li>
+          <li data-bike="street-bob" data-tone="white">
+            <h3>Street Bob</h3>
+            <img src="assets/motos/street-bob.webp" width="748" height="463" alt="" loading="lazy">
+            <p>Manillar alto y nada que sobre. La esencia en dos ruedas.</p>
+          </li>
+          <li data-bike="fat-bob" data-tone="orange">
+            <h3>Fat Bob</h3>
+            <img src="assets/motos/fat-bob.webp" width="741" height="432" alt="" loading="lazy">
+            <p>Ruedas anchas y dos escapes enormes. La más bruta del garaje.</p>
+          </li>
+          <li data-bike="road-glide" data-tone="white">
+            <h3>Road Glide</h3>
+            <img src="assets/motos/road-glide.webp" width="742" height="430" alt="" loading="lazy">
+            <p>El carenado corta el viento por ti. Hecha para la Ruta 66.</p>
+          </li>
+          <li data-bike="freewheeler" data-tone="orange">
+            <h3>Freewheeler</h3>
+            <img src="assets/motos/freewheeler.webp" width="741" height="397" alt="" loading="lazy">
+            <p>Tres ruedas. En el semáforo no hace falta bajar los pies.</p>
+          </li>
+          <li data-bike="nightster-special" data-tone="white">
+            <h3>Nightster Special</h3>
+            <img src="assets/motos/nightster-special.webp" width="667" height="370" alt="" loading="lazy">
+            <p>De las más ligeras de la familia. Buena para la ciudad.</p>
+          </li>
+          <li data-bike="hydra-glide-revival" data-tone="orange">
+            <h3>Hydra-Glide Revival</h3>
+            <img src="assets/motos/hydra-glide-revival.webp" width="726" height="464" alt="" loading="lazy">
+            <p>Homenaje a la de 1956, con flecos incluidos. Solo se hicieron 1.750.</p>
+          </li>
+          <li data-bike="pan-america-1250" data-tone="orange">
+            <h3>Pan America 1250</h3>
+            <img src="assets/motos/pan-america-1250.webp" width="684" height="472" alt="" loading="lazy">
+            <p>La que se sale del asfalto. Para los Alpes y lo que venga detrás.</p>
+          </li>
+          <li data-bike="cvo-pan-america" data-tone="orange">
+            <h3>CVO Pan America</h3>
+            <img src="assets/motos/cvo-pan-america.webp" width="703" height="476" alt="" loading="lazy">
+            <p>La misma idea, con maletas de aluminio y el equipo completo.</p>
+          </li>
+      </ul>
+      <div class="garage-nav" role="group" aria-label="Elegir moto" hidden></div>
+      <p class="visually-hidden" role="status"></p>
+    </section>
+
+    <section class="picker" id="elige" aria-labelledby="elige-titulo" hidden>
+      <form>
+        <fieldset>
+          <legend><h2 id="elige-titulo">¿A dónde vas?</h2></legend>
+          <div class="picker-options">
+            <label><input type="radio" name="viaje" value="nightster-special"><span>Por la ciudad</span></label>
+            <label><input type="radio" name="viaje" value="road-glide"><span>Carretera larga y con calma</span></label>
+            <label><input type="radio" name="viaje" value="heritage-classic"><span>Con aire clásico</span></label>
+            <label><input type="radio" name="viaje" value="pan-america-1250"><span>Montaña y pistas de tierra</span></label>
+            <label><input type="radio" name="viaje" value="cvo-pan-america"><span>Con todo el equipaje</span></label>
+          </div>
+        </fieldset>
+      </form>
+      <div class="picker-result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Hecho por <a href="https://github.com/JoshuaE16">Joshua Mafla</a></strong></p>
+    <p>Rediseño de una práctica de maquetación de DAW. Es una web de fan, sin ánimo de lucro y sin relación con Harley-Davidson. Las marcas y las fotos pertenecen a sus titulares.</p>
+  </footer>
+</body>
+</html>
