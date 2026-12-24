@@ -48,9 +48,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 900; line-height: .85; le
   background: var(--black);
   color: var(--white);
 }
-.site-home { flex: none; color: var(--orange); transition: color .2s; }
-.site-home:hover { color: var(--white); }
-.site-home svg { display: block; width: 2.75rem; height: 2.75rem; fill: currentColor; }
+/* Al pasar el ratón se intercambian los colores de la moto y del faro */
+.site-home { --light: var(--white); flex: none; align-self: center; color: var(--orange); }
+.site-home:hover { --light: var(--orange); color: var(--white); }
+.site-home svg { display: block; width: 3.25rem; height: auto; fill: currentColor; }
+.site-home .logo-frame { fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.site-home .logo-light { fill: var(--light); }
 .site-nav { display: flex; gap: clamp(.9rem, 2.2vw, 2rem); overflow-x: auto; scrollbar-width: none; }
 .site-nav a { padding-block: .5rem; text-decoration: none; white-space: nowrap; }
 .site-nav a:hover, .site-nav a[aria-current] { color: var(--orange); }
@@ -209,6 +212,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 900; line-height: .85; le
 @media (max-width: 52rem) {
   :root { --header: 88px; --title: clamp(2.75rem, 14vw, 6rem); }
   .site-header { flex-direction: column; justify-content: center; align-items: stretch; gap: .15rem; }
+  .site-home { align-self: flex-start; }
   .site-nav { gap: 1rem; font-size: .9375rem; }
 
   .hero img { object-position: 33% 40%; }
