@@ -1,6 +1,6 @@
-# Dos rutas, diez motos
+# Web de un fan de Harley-Davidson
 
-Web de un fan de Harley-Davidson: la historia de la marca, la Ruta 66 y los Alpes parada a parada, y un garaje con diez motos.
+Recorre la historia de la marca, la Ruta 66 y los Alpes parada a parada, y un garaje con diez motos.
 
 Es el rediseño de una práctica de maquetación de DAW (2025). Conserva la foto de portada, el naranja y negro, las dos rutas y el garaje, y rehace la estructura, el movimiento y el código.
 
