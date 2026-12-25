@@ -2,6 +2,16 @@
 
 Recorre la historia de la marca, la Ruta 66 y los Alpes parada a parada, y un garaje con diez motos.
 
+**[Ver la web](https://joshuae16.github.io/harley-redesign/)**
+
+[![Portada de la web: un motorista en la carretera y el lema Live to Ride, Ride to Live](docs/portada.jpg)](https://joshuae16.github.io/harley-redesign/)
+
+| Ruta 66 | Los Alpes | Garaje |
+| --- | --- | --- |
+| ![Mapa de la Ruta 66 con la moto en Adrian, a 1.970 km](docs/ruta-66.jpg) | ![Perfil de los Alpes con la moto en el Paso Stelvio, a 2.757 m](docs/alpes.jpg) | ![Garaje con la Heritage Classic y las miniaturas de las diez motos](docs/garaje.jpg) |
+
+> **In English:** an unofficial Harley-Davidson fan site. As you scroll, a motorcycle travels Route 66 and the Alps stop by stop, and a full-screen garage shows ten bikes. It is a redesign of a 2025 class assignment, built in plain HTML, CSS and JavaScript, with no dependencies. The site is in Spanish.
+
 Es el rediseño de una práctica de maquetación de DAW (2025). Conserva la foto de portada, el naranja y negro, las dos rutas y el garaje, y rehace la estructura, el movimiento y el código.
 
 ## Qué tiene
